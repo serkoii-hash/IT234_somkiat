@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}ฟอร์มอุปกรณ์{% endblock %}
+{% block content %}
+<h1>{{ "แก้ไขอุปกรณ์" if item else "เพิ่มอุปกรณ์" }}</h1>
+<form class="panel" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>รหัสครุภัณฑ์<input name="asset_code" required value="{{ form['asset_code'] or '' }}"></label>
+  <label>ชื่ออุปกรณ์<input name="equipment_name" required value="{{ form['equipment_name'] or '' }}"></label>
+  <label>หมวดหมู่<select name="category_id" required>
+    {% for c in categories %}<option value="{{ c.category_id }}" {% if form['category_id']|string == c.category_id|string %}selected{% endif %}>{{ c.category_name }}</option>{% endfor %}
+  </select></label>
+  <label>สภาพ<select name="condition">
+    {% for v in ['ปกติ','ชำรุด'] %}<option {% if form['condition'] == v %}selected{% endif %}>{{ v }}</option>{% endfor %}
+  </select></label>
+  <label>วันที่ซื้อ<input type="date" name="purchase_date" value="{{ form['purchase_date'] or '' }}"></label>
+  <button>บันทึก</button> <a href="{{ url_for('equipment') }}">ยกเลิก</a>
+</form>
+{% endblock %}

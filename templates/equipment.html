@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}อุปกรณ์{% endblock %}
+{% block content %}
+<h1>อุปกรณ์</h1>
+<p><a class="btn" href="{{ url_for('equipment_form') }}">+ เพิ่มอุปกรณ์</a></p>
+<div class="table-wrap"><table>
+  <tr><th>รหัส</th><th>ชื่ออุปกรณ์</th><th>หมวด</th><th>สภาพ</th><th>สถานะ</th><th>วันที่ซื้อ</th><th>จัดการ</th></tr>
+  {% for e in items %}
+  <tr><td>{{ e.asset_code }}</td><td>{{ e.equipment_name }}</td><td>{{ e.category_name }}</td><td>{{ e.condition }}</td>
+    <td>{% if e.open_loan %}ถูกยืม{% elif e.condition == 'ชำรุด' %}งดให้ยืม{% else %}ว่าง{% endif %}</td>
+    <td>{{ e.purchase_date or "-" }}</td>
+    <td><a class="btn edit" href="{{ url_for('equipment_form', item_id=e.equipment_id) }}">แก้ไข</a>
+      <form method="post" action="{{ url_for('equipment_delete', item_id=e.equipment_id) }}" onsubmit="return confirm('ยืนยันการลบ?')">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="delete">ลบ</button></form></td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

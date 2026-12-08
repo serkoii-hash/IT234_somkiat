@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}ฟอร์มการยืม{% endblock %}
+{% block content %}
+<h1>{{ "แก้ไขรายการยืม" if loan else "บันทึกการยืม" }}</h1>
+<form class="panel" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>อุปกรณ์
+    <select name="equipment_id" required><option value="">-- เลือก --</option>
+    {% for e in equipment %}<option value="{{ e.equipment_id }}" {% if form['equipment_id']|string == e.equipment_id|string %}selected{% endif %}>{{ e.asset_code }} {{ e.equipment_name }} - ยืมได้ {{ e.max_loan_days }} วัน{% if e.condition == 'ชำรุด' %} (ชำรุด){% endif %}</option>{% endfor %}
+    </select></label>
+  <label>ผู้ยืม
+    <select name="borrower_id" required><option value="">-- เลือก --</option>
+    {% for b in borrowers %}<option value="{{ b.borrower_id }}" {% if form['borrower_id']|string == b.borrower_id|string %}selected{% endif %}>{{ b.student_code }} {{ b.full_name }}</option>{% endfor %}
+    </select></label>
+  <label>เจ้าหน้าที่ผู้อนุมัติ
+    <select name="staff_id" required><option value="">-- เลือก --</option>
+    {% for s in staff %}<option value="{{ s.staff_id }}" {% if form['staff_id']|string == s.staff_id|string %}selected{% endif %}>{{ s.staff_name }}</option>{% endfor %}
+    </select></label>
+  <label>วันยืม<input type="date" name="loan_date" required value="{{ form['loan_date'] or today }}"></label>
+  <label>กำหนดคืน<input type="date" name="due_date" required value="{{ form['due_date'] or default_due }}"></label>
+  <label>วันคืนจริง (เว้นว่างถ้ายังไม่คืน)<input type="date" name="return_date" value="{{ form['return_date'] or '' }}"></label>
+  <label>หมายเหตุ<input name="note" value="{{ form['note'] or '' }}"></label>
+  <button>บันทึก</button> <a href="{{ url_for('loans') }}">ยกเลิก</a>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}ฟอร์มผู้ยืม{% endblock %}
+{% block content %}
+<h1>{{ "แก้ไขผู้ยืม" if person else "เพิ่มผู้ยืม" }}</h1>
+<form class="panel" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>รหัสนักศึกษา<input name="student_code" required value="{{ form['student_code'] or '' }}"></label>
+  <label>ชื่อ-นามสกุล<input name="full_name" required value="{{ form['full_name'] or '' }}"></label>
+  <label>สาขา<input name="department" required value="{{ form['department'] or '' }}"></label>
+  <label>โทรศัพท์<input name="phone" value="{{ form['phone'] or '' }}"></label>
+  <button>บันทึก</button> <a href="{{ url_for('borrowers') }}">ยกเลิก</a>
+</form>
+{% endblock %}

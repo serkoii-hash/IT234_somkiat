@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | ระบบยืม-คืนอุปกรณ์ IT</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Sarabun","Leelawadee UI",Tahoma,sans-serif; background:#f3f5f9; color:#1f2937; }
+    nav { background:#1e3a8a; padding:14px 24px; display:flex; flex-wrap:wrap; gap:20px; }
+    nav a { color:#fff; text-decoration:none; } nav strong { margin-right:auto; color:#fff; }
+    main { max-width:1100px; margin:24px auto; padding:0 16px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+    .card, form.panel, .table-wrap { background:#fff; border-radius:10px; box-shadow:0 1px 3px #0002; }
+    .card { padding:16px; } .card b { display:block; font-size:2rem; color:#1e3a8a; }
+    .table-wrap { overflow-x:auto; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; font-size:.93rem; }
+    th,td { padding:9px 12px; border-bottom:1px solid #e5e7eb; text-align:left; white-space:nowrap; }
+    th { background:#e0e7ff; }
+    .btn, button { display:inline-block; border:0; border-radius:6px; padding:7px 12px; background:#1e3a8a;
+      color:#fff; text-decoration:none; cursor:pointer; font:inherit; }
+    .btn.edit { background:#b45309; } button.delete { background:#b91c1c; } button.return { background:#15803d; }
+    td form { display:inline; }
+    form.panel { padding:20px; max-width:520px; }
+    label { display:block; margin-bottom:12px; }
+    input, select { width:100%; padding:8px; margin-top:4px; border:1px solid #cbd5e1; border-radius:6px; font:inherit; }
+    .search { display:flex; gap:8px; max-width:420px; } .search input { margin:0; }
+    .flash { padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+    .success { background:#dcfce7; } .error { background:#fee2e2; }
+    .late { color:#b91c1c; font-weight:700; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>ระบบยืม-คืนอุปกรณ์ IT</strong>
+    <a href="{{ url_for('index') }}">หน้าแรก</a>
+    <a href="{{ url_for('loans') }}">ยืม-คืน</a>
+    <a href="{{ url_for('equipment') }}">อุปกรณ์</a>
+    <a href="{{ url_for('borrowers') }}">ผู้ยืม</a>
+  </nav>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

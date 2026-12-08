@@ -1,0 +1,36 @@
+Table categories {
+  category_id integer [pk, increment]
+  category_name text [not null, unique]
+  max_loan_days integer [not null]
+}
+Table equipment {
+  equipment_id integer [pk, increment]
+  category_id integer [not null, ref: > categories.category_id]
+  asset_code text [not null, unique]
+  equipment_name text [not null]
+  condition text [not null, default: 'ปกติ']
+  purchase_date date
+}
+Table borrowers {
+  borrower_id integer [pk, increment]
+  student_code text [not null, unique]
+  full_name text [not null]
+  department text [not null]
+  phone text
+}
+Table staff {
+  staff_id integer [pk, increment]
+  staff_name text [not null]
+  position text [not null]
+  email text [not null, unique]
+}
+Table loans {
+  loan_id integer [pk, increment]
+  equipment_id integer [not null, ref: > equipment.equipment_id]
+  borrower_id integer [not null, ref: > borrowers.borrower_id]
+  staff_id integer [not null, ref: > staff.staff_id]
+  loan_date date [not null]
+  due_date date [not null]
+  return_date date
+  note text
+}

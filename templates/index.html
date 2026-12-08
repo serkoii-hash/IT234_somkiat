@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}หน้าแรก{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+  <div class="card">อุปกรณ์ทั้งหมด<b>{{ stats.total }}</b></div>
+  <div class="card">พร้อมให้ยืม<b>{{ stats.available }}</b></div>
+  <div class="card">กำลังถูกยืม<b>{{ stats.borrowed }}</b></div>
+  <div class="card">เกินกำหนดคืน<b class="late">{{ stats.overdue }}</b></div>
+</div>
+<h2>รายการที่ยังไม่คืน</h2>
+<div class="table-wrap"><table>
+  <tr><th>อุปกรณ์</th><th>หมวด</th><th>ผู้ยืม</th><th>ผู้อนุมัติ</th><th>กำหนดคืน</th><th>สถานะ</th></tr>
+  {% for l in loans %}
+  <tr><td>{{ l.asset_code }} {{ l.equipment_name }}</td><td>{{ l.category_name }}</td>
+      <td>{{ l.full_name }}</td><td>{{ l.staff_name }}</td><td>{{ l.due_date }}</td>
+      <td>{% if l.due_date < today %}<span class="late">เกินกำหนด</span>{% else %}กำลังยืม{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6">ไม่มีรายการค้างคืน</td></tr>{% endfor %}
+</table></div>
+<h2>จำนวนครั้งที่ยืมตามหมวดหมู่</h2>
+<div class="table-wrap"><table>
+  <tr><th>หมวดหมู่</th><th>จำนวนครั้ง</th></tr>
+  {% for c in by_category %}<tr><td>{{ c.category_name }}</td><td>{{ c.times }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

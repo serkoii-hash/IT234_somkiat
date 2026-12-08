@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}ผู้ยืม{% endblock %}
+{% block content %}
+<h1>ผู้ยืม</h1>
+<p><a class="btn" href="{{ url_for('borrower_form') }}">+ เพิ่มผู้ยืม</a></p>
+<div class="table-wrap"><table>
+  <tr><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>สาขา</th><th>โทรศัพท์</th><th>ยืมทั้งหมด (ครั้ง)</th><th>จัดการ</th></tr>
+  {% for b in borrowers %}
+  <tr><td>{{ b.student_code }}</td><td>{{ b.full_name }}</td><td>{{ b.department }}</td><td>{{ b.phone or "-" }}</td><td>{{ b.total_loans }}</td>
+    <td><a class="btn edit" href="{{ url_for('borrower_form', borrower_id=b.borrower_id) }}">แก้ไข</a>
+      <form method="post" action="{{ url_for('borrower_delete', borrower_id=b.borrower_id) }}" onsubmit="return confirm('ยืนยันการลบ?')">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="delete">ลบ</button></form></td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}
